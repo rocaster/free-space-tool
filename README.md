@@ -4,11 +4,20 @@ Shows what is filling up a Windows drive and safely cleans it, for every user of
 
 One portable `.exe`, nothing to install. The window is WPF, the engine is the Windows PowerShell 5.1 that already comes with Windows 10 and 11. Available in English and Brazilian Portuguese.
 
-**[Download the latest release](../../releases/latest)** · [How to use](#how-to-use) · [What it does](#feature-map) · [How it was built](#how-it-was-built)
+**[Download](#download)** · [How to use](#how-to-use) · [What it does](#feature-map) · [How it was built](#how-it-was-built)
 
 ![Main window: bars with the largest folders on the left, items to clean and large programs on the right](docs/images/main-window.png)
 
 <sub>The screenshots show the program's real window running in a test environment with sample data. The names, programs and sizes are made up. On Windows the font is Segoe UI.</sub>
+
+## Download
+
+| Language | File | SHA-256 of `FreeSpaceTool.exe` |
+| --- | --- | --- |
+| English | [FreeSpaceTool-1.0.0-en-US.zip](downloads/FreeSpaceTool-1.0.0-en-US.zip?raw=true) | `02e450047db01d017fc261cba1bf9db39ef55e20d3444e95f425c3c71ba7f970` |
+| Português (Brasil) | [FreeSpaceTool-1.0.0-pt-BR.zip](downloads/FreeSpaceTool-1.0.0-pt-BR.zip?raw=true) | `24c7026cc8676590d00846128bc1d94acb10436801df4c60e8f867f5c97a6257` |
+
+Each ZIP has the portable `.exe`, the instructions and a `script` folder with the PowerShell version.
 
 ## The idea
 
@@ -22,7 +31,7 @@ The idea was a tool that does only two things: **look at what is taking up space
 
 ## How to use
 
-1. Download `FreeSpaceTool-1.0.0-en-US.zip` from [Releases](../../releases/latest) and extract it to a folder on drive C:, for example `C:\FreeSpaceTool`. Do not run it from inside the ZIP or from a network or cloud folder.
+1. [Download the ZIP](#download) and extract it to a folder on drive C:, for example `C:\FreeSpaceTool`. Do not run it from inside the ZIP or from a network or cloud folder.
 2. Double-click `FreeSpaceTool.exe` and accept the administrator prompt. It is needed to measure the folders of all users.
 3. Wait for the scan. Click any bar to see what is inside, folder by folder.
 
@@ -45,7 +54,7 @@ The idea was a tool that does only two things: **look at what is taking up space
 
 ### Windows may show a warning
 
-This file is not digitally signed, so Windows may display "Windows protected your PC". This is expected. Download it only from this repository and compare its SHA-256 hash with the one published in the release:
+This file is not digitally signed, so Windows may display "Windows protected your PC". This is expected. Download it only from this repository and compare its SHA-256 hash with the one in the [download table](#download):
 
 ```powershell
 Get-FileHash .\FreeSpaceTool.exe
@@ -161,6 +170,7 @@ Developed by Rokay with the help of Claude Code.
 | `src/Clean.ps1`, `src/RestorePoint.ps1`, `src/Uninstall.ps1` | Cleaning, restore point and uninstalling |
 | `src/Window.xaml`, `src/Window.ps1`, `src/WindowClean.ps1` | The window |
 | `lang/` | Texts in each language |
+| `downloads/` | The ready-to-use ZIPs |
 | `package/` | Instructions and `.bat` files of each language |
 | `build/` | The `.exe` launcher and the script that builds the ZIPs |
 
