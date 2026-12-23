@@ -1,0 +1,10 @@
+*.ps1  text eol=crlf
+*.psd1 text eol=crlf
+*.cs   text eol=crlf
+*.xaml text eol=crlf
+*.bat  text eol=crlf
+*.txt  text eol=crlf
+*.sh   text eol=lf
+*.md   text eol=lf
+*.png  binary
+*.ico  binary

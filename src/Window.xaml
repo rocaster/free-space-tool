@@ -1,0 +1,320 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{{AppTitle}}" Width="1320" Height="1000" MinWidth="980" MinHeight="560"
+        WindowStartupLocation="CenterScreen" Background="#F3F3F3" Foreground="#1B1B1B"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#0067C0"/>
+    <SolidColorBrush x:Key="Muted" Color="#5C5C5C"/>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E2E2E2"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="16,12,16,8"/>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style x:Key="PlainButton" TargetType="Button">
+      <Setter Property="Padding" Value="16,6"/>
+      <Setter Property="Background" Value="#FDFDFD"/>
+      <Setter Property="BorderBrush" Value="#C4C4C4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MainButton" TargetType="Button" BasedOn="{StaticResource PlainButton}">
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="26,9"/>
+    </Style>
+    <Style x:Key="LinkButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#0060B3"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="Transparent" Padding="4,5"><TextBlock x:Name="Label" Text="{TemplateBinding Content}" HorizontalAlignment="Right"/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Label" Property="TextDecorations" Value="Underline"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Label" Property="TextDecorations" Value="Underline"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="#8A8A8A"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Check" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Border x:Name="Box" Width="18" Height="18" CornerRadius="4" BorderThickness="1" BorderBrush="#858585" Background="White" VerticalAlignment="Center">
+                <Path x:Name="Mark" Data="M3.2,8 L6.6,11.2 L12.6,4.8" Stroke="White" StrokeThickness="2" Visibility="Collapsed"/>
+              </Border>
+              <ContentPresenter Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- One bar. The text sits right after the bar end. -->
+    <DataTemplate x:Key="BarRow">
+      <Button IsEnabled="{Binding CanOpen}" HorizontalContentAlignment="Stretch" ToolTip="{Binding Path}">
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" Background="Transparent" CornerRadius="4" Padding="6,0" Margin="-6,0">
+              <Grid Height="43">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="236"/><ColumnDefinition/><ColumnDefinition Width="16"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Hint}" FontSize="12" Foreground="#666666" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <Grid Grid.Column="1" Margin="0,0,78,0">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="{Binding Fill}"/><ColumnDefinition Width="{Binding Rest}"/></Grid.ColumnDefinitions>
+                  <Border Background="{StaticResource Accent}" Height="18" CornerRadius="0,4,4,0"/>
+                  <TextBlock Grid.Column="1" Margin="8,0,-78,0" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock x:Name="Arrow" Grid.Column="2" Text="›" FontSize="18" Foreground="#777777" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Background" Value="#F0F6FC"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Face" Property="Background" Value="#E3EFFA"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Arrow" Property="Visibility" Value="Hidden"/></Trigger>
+              <Trigger Property="IsEnabled" Value="True"><Setter Property="Cursor" Value="Hand"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+    </DataTemplate>
+
+    <DataTemplate x:Key="CheckRow">
+      <Border BorderBrush="#F0F0F0" BorderThickness="0,1,0,0" Height="35">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <CheckBox Style="{StaticResource Check}" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanCheck}">
+            <TextBlock TextTrimming="CharacterEllipsis"><Run Text="{Binding Title, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding Hint, Mode=OneWay}" FontSize="12" Foreground="#666666"/></TextBlock>
+          </CheckBox>
+          <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ActionRow">
+      <Border BorderBrush="#F0F0F0" BorderThickness="0,1,0,0" Height="37" ToolTip="{Binding Path}">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="88"/></Grid.ColumnDefinitions>
+          <TextBlock TextTrimming="CharacterEllipsis" VerticalAlignment="Center"><Run Text="{Binding Title, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding Hint, Mode=OneWay}" FontSize="12" Foreground="#666666"/></TextBlock>
+          <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Button Grid.Column="2" Style="{StaticResource LinkButton}" Content="{Binding Action}" IsEnabled="{Binding CanOpen}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+    <!-- Header -->
+    <StackPanel x:Name="Header" Margin="24,14,24,14">
+      <DockPanel>
+        <Button x:Name="RescanButton" DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Content="{{Rescan}}" VerticalAlignment="Center"/>
+        <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"><Run x:Name="SpaceText" FontSize="25" FontWeight="SemiBold"/><Run Text="   "/><Run x:Name="TotalText" Foreground="#5C5C5C"/></TextBlock>
+      </DockPanel>
+      <Border Height="14" CornerRadius="4" Background="#DCDCDC" Margin="0,10,0,6">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition x:Name="UsedColumn" Width="0*"/><ColumnDefinition x:Name="FreeColumn" Width="1*"/></Grid.ColumnDefinitions>
+          <Border x:Name="UsedBar" CornerRadius="4,0,0,4" Background="{StaticResource Accent}"/>
+        </Grid>
+      </Border>
+      <DockPanel>
+        <TextBlock x:Name="FreeText" DockPanel.Dock="Right" Style="{StaticResource Hint}"/>
+        <TextBlock x:Name="UsedText" Style="{StaticResource Hint}"/>
+      </DockPanel>
+    </StackPanel>
+
+    <!-- Main screen -->
+    <ScrollViewer x:Name="MainView" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <Grid Margin="24,0,24,14">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Heading}" Text="{{BarsTitle}}"/>
+              <TextBlock Style="{StaticResource Hint}" Text="{{BarsHint}}" Margin="0,1,0,6"/>
+              <ItemsControl x:Name="BarList" ItemTemplate="{StaticResource BarRow}" Focusable="False"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Heading}" Text="{{LookTitle}}"/>
+              <TextBlock Style="{StaticResource Hint}" Text="{{LookHint}}" Margin="0,1,0,7"/>
+              <ItemsControl x:Name="LookList" ItemTemplate="{StaticResource ActionRow}" Focusable="False"/>
+              <TextBlock x:Name="LookEmpty" Style="{StaticResource Hint}" Text="{{LookEmpty}}" Margin="0,8" Visibility="Collapsed"/>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+        <DockPanel Grid.Column="2">
+          <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel>
+                <TextBlock x:Name="SafeTotal" DockPanel.Dock="Right" Style="{StaticResource Heading}"/>
+                <TextBlock Style="{StaticResource Heading}" Text="{{SafeTitle}}"/>
+              </DockPanel>
+              <TextBlock Style="{StaticResource Hint}" Text="{{SafeHint}}" Margin="0,1,0,7"/>
+              <ItemsControl x:Name="SafeList" ItemTemplate="{StaticResource CheckRow}" Focusable="False"/>
+            </StackPanel>
+          </Border>
+          <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+              <DockPanel>
+                <TextBlock x:Name="AskTotal" DockPanel.Dock="Right" Style="{StaticResource Heading}"/>
+                <TextBlock Style="{StaticResource Heading}" Text="{{AskTitle}}"/>
+              </DockPanel>
+              <TextBlock Style="{StaticResource Hint}" Text="{{AskHint}}" Margin="0,1,0,7"/>
+              <ItemsControl x:Name="AskList" ItemTemplate="{StaticResource CheckRow}" Focusable="False"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Heading}" Text="{{ProgramsTitle}}"/>
+              <TextBlock Style="{StaticResource Hint}" Text="{{ProgramsHint}}" Margin="0,1,0,7"/>
+              <ItemsControl x:Name="ProgramList" ItemTemplate="{StaticResource ActionRow}" Focusable="False"/>
+              <TextBlock x:Name="ProgramsEmpty" Style="{StaticResource Hint}" Text="{{ProgramsEmpty}}" Margin="0,8" Visibility="Collapsed"/>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- What is inside one bar -->
+    <Border x:Name="DetailView" Grid.Row="1" Style="{StaticResource Card}" Margin="24,0,24,14" Visibility="Collapsed">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,2,0,8">
+          <Button x:Name="BackButton" Style="{StaticResource PlainButton}" Content="{{Back}}"/>
+          <Button x:Name="DetailOpen" DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{{OpenFolder}}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="DetailSize" DockPanel.Dock="Right" Style="{StaticResource Heading}" VerticalAlignment="Center" Margin="12,0"/>
+          <TextBlock x:Name="DetailTitle" Style="{StaticResource Heading}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <ScrollViewer x:Name="DetailScroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+          <ItemsControl x:Name="DetailList" ItemTemplate="{StaticResource BarRow}" Focusable="False" Margin="6,0"/>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <!-- Footer -->
+    <Border x:Name="Footer" Grid.Row="2" Background="#FAFAFA" BorderBrush="#DEDEDE" BorderThickness="0,1,0,0" Padding="24,11">
+      <DockPanel>
+        <Button x:Name="CleanButton" DockPanel.Dock="Right" Style="{StaticResource MainButton}" IsEnabled="False" VerticalAlignment="Center"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock FontSize="15"><Run Text="{{AfterCleanup}}"/><Run x:Name="AfterText" FontWeight="SemiBold"/></TextBlock>
+          <TextBlock x:Name="NoticeText" Style="{StaticResource Hint}" Text="{{PointNotice}}" Margin="0,2,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Measuring -->
+    <Grid x:Name="ScanView" Grid.RowSpan="3" Background="#F3F3F3" Visibility="Collapsed">
+      <StackPanel Width="560" VerticalAlignment="Center">
+        <TextBlock x:Name="ScanTitle" FontSize="25" FontWeight="SemiBold"/>
+        <TextBlock x:Name="ScanPhase" Margin="0,6,0,14" Foreground="{StaticResource Muted}"/>
+        <ProgressBar x:Name="ScanBar" Height="8" Maximum="1" Foreground="{StaticResource Accent}" Background="#DCDCDC" BorderThickness="0"/>
+        <TextBlock x:Name="ScanFiles" Margin="0,10,0,0" Style="{StaticResource Hint}"/>
+        <TextBlock x:Name="ScanFolder" Height="20" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        <Button x:Name="CancelButton" Style="{StaticResource PlainButton}" Content="{{Cancel}}" HorizontalAlignment="Left" Margin="0,18,0,0"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Result of the cleanup -->
+    <Grid x:Name="DoneView" Grid.RowSpan="3" Background="#F3F3F3" Visibility="Collapsed">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Width="680" VerticalAlignment="Center" Margin="0,20">
+          <TextBlock x:Name="DoneTitle" FontSize="25" FontWeight="SemiBold"/>
+          <TextBlock x:Name="DoneFree" FontSize="16" Margin="0,6,0,0" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DoneInfo" Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+          <Border x:Name="DoneCard" Style="{StaticResource Card}" Margin="0,14,0,0">
+            <ItemsControl x:Name="DoneList" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel Margin="0,6">
+                    <TextBlock DockPanel.Dock="Right" Margin="10,0,0,0" Text="{Binding SizeText}" FontWeight="SemiBold"/>
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}"/>
+                      <TextBlock Text="{Binding Hint}" FontSize="12" Foreground="#666666" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+          <Border x:Name="SenseCard" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="16,12">
+            <DockPanel>
+              <Button x:Name="SenseButton" DockPanel.Dock="Right" Style="{StaticResource PlainButton}" Content="{{SenseOpen}}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+              <StackPanel>
+                <TextBlock Text="{{SenseTitle}}" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Hint}" Text="{{SenseText}}" Margin="0,2,0,0"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <DockPanel Margin="0,16,0,0" LastChildFill="False">
+            <Button x:Name="DoneClose" DockPanel.Dock="Right" Style="{StaticResource MainButton}" Content="{{Close}}"/>
+            <Button x:Name="DoneLog" Style="{StaticResource PlainButton}" Content="{{ShowLog}}"/>
+          </DockPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Questions -->
+    <Grid x:Name="DialogView" Grid.RowSpan="3" Background="#66000000" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Background="White" CornerRadius="8" Width="540" Padding="24,20" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="DialogTitle" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DialogText" Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="20"/>
+          <TextBlock x:Name="DialogMore" Margin="0,10,0,0" TextWrapping="Wrap" FontWeight="SemiBold"/>
+          <WrapPanel HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="DialogNo" Style="{StaticResource PlainButton}" Padding="16,9"/>
+            <Button x:Name="DialogOther" Style="{StaticResource PlainButton}" Padding="16,9" Margin="10,0,0,0"/>
+            <Button x:Name="DialogYes" Style="{StaticResource MainButton}" Padding="20,9" Margin="10,0,0,0"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,64 @@
+﻿FREE SPACE TOOL 1.0.0
+
+Shows what is taking up space on the Windows drive and deletes what is not
+needed, for every user of the computer.
+
+IMPORTANT: this tool really deletes files. Run the simulation first if you
+are not sure.
+
+
+HOW TO OPEN
+
+1. Extract the ZIP to a folder on drive C:, for example C:\FreeSpaceTool.
+   Do not run it from inside the ZIP or from a network or cloud folder.
+2. Double-click "FreeSpaceTool.exe". There is nothing to install.
+3. Windows may show "Windows protected your PC", because the file is not
+   digitally signed. Compare the SHA-256 hash with the one published with
+   the download. If they match, select "More info", then "Run anyway".
+4. When Windows asks for administrator permission, click "Yes".
+
+If Windows or your antivirus blocks the file, do not turn off your
+protection. Use the script version instead: open the "script" folder and
+double-click "Free Space Tool.bat".
+
+
+SIMULATION, FOR TECHNICIANS
+
+Shows what would be deleted and saves the full list in the "logs" folder.
+It deletes nothing and creates no restore point. In Command Prompt:
+
+  C:\FreeSpaceTool\FreeSpaceTool.exe -Simulate
+
+It can take a few minutes until the message appears. In the "script"
+folder, "Simulate cleanup.bat" does the same.
+
+
+HOW TO CLEAN
+
+1. Check the selected items and close your browsers.
+2. Click "Clean". Each item in the confirmation group asks first.
+3. The tool creates a restore point. If System Protection is off, it asks to
+   turn it on. Without the restore point, nothing is deleted. The only
+   exception: if the disk is too full for the restore point, the tool deletes
+   only temporary files older than 7 days and tries again.
+4. At the end, the window shows the free space before and after. "Show log"
+   opens the folder with the list of what was deleted and skipped.
+
+The restore point does not bring back deleted files or programs.
+
+
+UNINSTALLING A PROGRAM
+
+"Uninstall" creates the restore point and opens the program's own
+uninstaller. When it finishes, click "Scan again".
+
+
+FOR TECHNICIANS
+
+In the "script" folder, from a PowerShell window opened as administrator,
+this only measures and prints the result as text:
+
+  powershell -ExecutionPolicy Bypass -File .\FreeSpaceTool.ps1 -Console
+
+If something fails, a file named "FreeSpaceTool-error-....txt" is saved in
+the temporary folder (%TEMP%).

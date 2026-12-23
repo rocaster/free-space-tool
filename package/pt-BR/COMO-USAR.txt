@@ -1,0 +1,66 @@
+﻿FREE SPACE TOOL 1.0.0
+
+Mostra o que ocupa espaço no disco do Windows e apaga o que não faz falta,
+em todos os usuários do computador.
+
+ATENÇÃO: a ferramenta apaga arquivos de verdade. Em caso de dúvida, rode a
+simulação primeiro.
+
+
+COMO ABRIR
+
+1. Extraia o ZIP para uma pasta no disco C:, por exemplo C:\FreeSpaceTool.
+   Não abra de dentro do ZIP nem de uma pasta do Google Drive ou da rede.
+2. Dê dois cliques em "FreeSpaceTool.exe". Não precisa instalar nada.
+3. O Windows pode avisar que não conhece o arquivo, porque ele não tem
+   assinatura digital. Clique em "Mais informações" e depois em
+   "Executar assim mesmo".
+4. Quando o Windows pedir permissão de administrador, clique em "Sim".
+
+Não desligue o antivírus para usar a ferramenta. Se ele ou o Windows
+bloquear o arquivo, anote a mensagem e use a versão em script:
+abra a pasta "script" e dê dois cliques em "Free Space Tool.bat".
+
+
+SIMULAÇÃO, PARA O TÉCNICO
+
+Mostra o que seria apagado e grava a lista completa na pasta "registros".
+Não apaga nada e não cria ponto de restauração. No Prompt de Comando:
+
+  C:\FreeSpaceTool\FreeSpaceTool.exe -Simulate
+
+Pode levar alguns minutos até a mensagem aparecer. Na pasta "script",
+o mesmo está em "Simular limpeza.bat".
+
+
+COMO LIMPAR
+
+1. Confira os itens marcados e feche os navegadores.
+2. Clique em "Limpar". Cada item do grupo de confirmação pergunta antes.
+3. A ferramenta cria um ponto de restauração. Se a Proteção do Sistema
+   estiver desligada, ela pede para ativar. Sem o ponto, nada é apagado.
+   Única exceção: com o disco cheio demais para o ponto, ela apaga só os
+   arquivos temporários com mais de 7 dias e tenta de novo.
+4. No fim, a janela mostra o espaço livre antes e depois. "Ver registro"
+   abre a lista do que foi apagado e do que foi pulado.
+
+O ponto de restauração não recupera arquivos nem programas apagados.
+
+
+DESINSTALAR UM PROGRAMA
+
+"Desinstalar" cria o ponto de restauração e abre o desinstalador do próprio
+programa. Quando ele terminar, clique em "Analisar de novo".
+
+
+PARA O TÉCNICO
+
+Na pasta "script", em um PowerShell aberto como administrador:
+
+  Só medir, em texto:
+  powershell -ExecutionPolicy Bypass -File .\FreeSpaceTool.ps1 -Console
+
+A limpeza de verdade só acontece pela janela.
+
+Se der erro, um arquivo "FreeSpaceTool-error-....txt" é salvo na pasta
+temporária (%TEMP%). Envie esse arquivo.
