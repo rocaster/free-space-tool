@@ -14,10 +14,12 @@ One portable `.exe`, nothing to install. The window is WPF, the engine is the Wi
 
 | Language | File | SHA-256 of `FreeSpaceTool.exe` |
 | --- | --- | --- |
-| English | [FreeSpaceTool-1.0.0-en-US.zip](downloads/FreeSpaceTool-1.0.0-en-US.zip?raw=true) | `02e450047db01d017fc261cba1bf9db39ef55e20d3444e95f425c3c71ba7f970` |
-| Português (Brasil) | [FreeSpaceTool-1.0.0-pt-BR.zip](downloads/FreeSpaceTool-1.0.0-pt-BR.zip?raw=true) | `24c7026cc8676590d00846128bc1d94acb10436801df4c60e8f867f5c97a6257` |
+| English | [FreeSpaceTool-1.0.0-en-US.zip](https://github.com/rocaster/free-space-tool/releases/download/v1.0.0/FreeSpaceTool-1.0.0-en-US.zip) | `02e450047db01d017fc261cba1bf9db39ef55e20d3444e95f425c3c71ba7f970` |
+| Português (Brasil) | [FreeSpaceTool-1.0.0-pt-BR.zip](https://github.com/rocaster/free-space-tool/releases/download/v1.0.0/FreeSpaceTool-1.0.0-pt-BR.zip) | `24c7026cc8676590d00846128bc1d94acb10436801df4c60e8f867f5c97a6257` |
 
 Each ZIP has the portable `.exe`, the instructions and a `script` folder with the PowerShell version.
+
+All versions are in [Releases](https://github.com/rocaster/free-space-tool/releases).
 
 ## The idea
 
@@ -170,7 +172,6 @@ Concept, requirements, safety rules and real-world testing by Rokay. Code writte
 | `src/Clean.ps1`, `src/RestorePoint.ps1`, `src/Uninstall.ps1` | Cleaning, restore point and uninstalling |
 | `src/Window.xaml`, `src/Window.ps1`, `src/WindowClean.ps1` | The window |
 | `lang/` | Texts in each language |
-| `downloads/` | The ready-to-use ZIPs |
 | `package/` | Instructions and `.bat` files of each language |
 | `build/` | The `.exe` launcher and the script that builds the ZIPs |
 
