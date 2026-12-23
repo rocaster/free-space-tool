@@ -156,7 +156,7 @@ A cleaner runs as administrator inside folders where any user can write. A link 
 7. **Test 3: the `.exe`.** A small launcher that carries the scripts inside it, so there is one file to copy.
 8. **Two languages.** All texts moved to `lang/`, and version 1.0.0 was built in English and Portuguese from the same code.
 
-Developed by Rokay with the help of Claude Code.
+Concept, requirements, safety rules and real-world testing by Rokay. Code written with Claude Code as an AI pair programmer.
 
 ## Project structure
 
